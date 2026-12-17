@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_staff_meal" model="ir.module.category">
+        <field name="name">Staff Meal Consumption</field>
+        <field name="sequence">25</field>
+    </record>
+
+    <record id="group_staff_meal_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_staff_meal"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <record id="group_staff_meal_manager" model="res.groups">
+        <field name="name">Manager / Approver</field>
+        <field name="category_id" ref="module_category_staff_meal"/>
+        <field name="implied_ids" eval="[(4, ref('group_staff_meal_user')), (4, ref('stock.group_stock_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="rule_staff_meal_consumption_company" model="ir.rule">
+            <field name="name">Staff Meal Consumption: Multi-Company</field>
+            <field name="model_id" ref="model_staff_meal_consumption"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_staff_meal_consumption_line_company" model="ir.rule">
+            <field name="name">Staff Meal Consumption Line: Multi-Company</field>
+            <field name="model_id" ref="model_staff_meal_consumption_line"/>
+            <field name="domain_force">['|', ('request_id.company_id', '=', False), ('request_id.company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

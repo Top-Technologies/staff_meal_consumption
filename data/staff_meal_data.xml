@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence matching SM/YY/MM/00001 -->
+        <record id="seq_staff_meal_consumption" model="ir.sequence">
+            <field name="name">Staff Meal Consumption</field>
+            <field name="code">staff.meal.consumption</field>
+            <field name="prefix">SM/%(y)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Virtual Inventory Destination Location -->
+        <record id="stock_location_staff_meal" model="stock.location">
+            <field name="name">Staff Meal Consumption</field>
+            <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="usage">inventory</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Analytic Plan & Default Pooled Analytic Account -->
+        <record id="analytic_plan_staff_meal" model="account.analytic.plan">
+            <field name="name">Staff Meal</field>
+        </record>
+
+        <record id="analytic_account_staff_meal_general" model="account.analytic.account">
+            <field name="name">STAFF MEAL - GENERAL</field>
+            <field name="plan_id" ref="analytic_plan_staff_meal"/>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

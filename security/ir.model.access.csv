@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_staff_meal_consumption_user,staff.meal.consumption.user,model_staff_meal_consumption,group_staff_meal_user,1,1,1,0
+access_staff_meal_consumption_manager,staff.meal.consumption.manager,model_staff_meal_consumption,group_staff_meal_manager,1,1,1,1
+access_staff_meal_consumption_line_user,staff.meal.consumption.line.user,model_staff_meal_consumption_line,group_staff_meal_user,1,1,1,1
+access_staff_meal_consumption_line_manager,staff.meal.consumption.line.manager,model_staff_meal_consumption_line,group_staff_meal_manager,1,1,1,1
